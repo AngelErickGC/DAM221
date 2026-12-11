@@ -12,6 +12,9 @@ import {
 
 export default function SafeScreen() {
 
+  // Array de prueba para simular la lista de canciones.
+  // Están repetidos los números para tener suficientes elementos
+  // y comprobar que el ScrollView funciona bien.
   const canciones = [
     '1',
     '2',
@@ -30,12 +33,15 @@ export default function SafeScreen() {
   ];
 
   return (
+    // SafeAreaView evita que el contenido se meta debajo del notch o la barra de estado
     <SafeAreaView style={styles.container}>
 
+      {/* Título principal de la pantalla */}
       <Text style={styles.titulo}>
         LA MUSICA DE LOS BROS
       </Text>
 
+      {/* Una especie de reproductor simulado con un fondo blanco */}
       <View style={styles.reproductor}>
         <Text style={styles.texto}>LISTA DE SONGS</Text>
         <Text>LAS MAS TOPS</Text>
@@ -45,11 +51,15 @@ export default function SafeScreen() {
         Canciones disponibles
       </Text>
 
+      {/* ScrollView para poder desplazar la lista de canciones.
+          Le pongo showsVerticalScrollIndicator para que se vea la barrita de scroll */}
       <ScrollView
         style={styles.lista}
         contentContainerStyle={styles.contenidoLista}
         showsVerticalScrollIndicator={true}
       >
+        {/* Recorro el array de canciones para pintar una tarjeta por cada una.
+            Uso el index como key porque los elementos del array son strings repetidos */}
         {canciones.map((item, index) => (
           <View key={index} style={styles.tarjeta}>
             <Text style={styles.textoLista}>{item}</Text>
@@ -65,12 +75,14 @@ export default function SafeScreen() {
 
 const styles = StyleSheet.create({
 
+  // Contenedor principal: ocupa toda la pantalla y tiene fondo azul
   container: {
     flex: 1,
     backgroundColor: '#3d45e9',
     padding: 20,
   },
 
+  // Estilo del título grande
   titulo: {
     fontSize: 26,
     fontWeight: 'bold',
@@ -78,6 +90,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
 
+  // La caja blanca que simula el reproductor
   reproductor: {
     backgroundColor: 'white',
     padding: 20,
@@ -85,12 +98,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
+  // Texto en negrita dentro del reproductor
   texto: {
     fontSize: 22,
     fontWeight: 'bold',
     marginBottom: 10,
   },
 
+  // Estilo del subtítulo "Canciones disponibles"
   subtitulo: {
     fontSize: 20,
     fontWeight: 'bold',
@@ -99,14 +114,17 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 
+  // El ScrollView ocupa el espacio restante de la pantalla
   lista: {
     flex: 1,
   },
 
+  // Un pequeño margen al final de la lista para que la última tarjeta no quede pegada al borde
   contenidoLista: {
     paddingBottom: 30,
   },
 
+  // Cada tarjeta blanca de la canción
   tarjeta: {
     backgroundColor: 'white',
     padding: 20,
@@ -114,6 +132,7 @@ const styles = StyleSheet.create({
     borderRadius: 15,
   },
 
+  // El texto dentro de las tarjetas
   textoLista: {
     fontSize: 18,
     textAlign: 'center',
