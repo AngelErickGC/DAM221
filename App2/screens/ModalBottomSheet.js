@@ -1,4 +1,6 @@
 /**1. zona de importaciones/ */
+
+//ModalBottomSheet
 import { useState, useRef, useMemo, useCallback } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { View, Modal, Text, TextInput, Pressable, StyleSheet, StatusBar, FlatList, TextBase } from 'react-native';
@@ -8,42 +10,44 @@ import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 2.zona Render o Main
 */
 export default function ModalScreen() {
-    const [modalVisible, setModalVisible] = useState(false);
-    const [task, setTask] = useState('');
-    const [tasks, setTasks] = useState([]);
-    const [priority, setPriority] = useState('Media');
+    const [modalVisible, setModalVisible] = useState(false); // Controla si el modal está abierto o cerrado
+    const [task, setTask] = useState(''); // Guarda el texto que el usuario escribe
+    const [tasks, setTasks] = useState([]); // El array donde se guardan las tareas
+    const [priority, setPriority] = useState('Media'); // La prioridad actual elegida
 
-    const bottomSheetRef = useRef(null);
-    const nextTaskId = useRef(0);
-    const snapPoints = useMemo(() => ['35%', '55%'], []);
+    const bottomSheetRef = useRef(null); // Referencia para poder abrir/cerrar el BottomSheet desde código
+    const nextTaskId = useRef(0); // Contador para generar IDs únicos (useRef para que no re-renderice)
+    const snapPoints = useMemo(() => ['35%', '55%'], []); // Las alturas donde se "ancla" el BottomSheet
 
     const openBottomSheet = useCallback(() => {
-        bottomSheetRef.current?.snapToIndex(0);
+        bottomSheetRef.current?.snapToIndex(0); // Abre el BottomSheet en el primer punto (35%)
     }, []);
 
     const saveTask = () => {
         const taskName = task.trim();
         if (taskName === '') {
-            return;
+            return; // Si está vacío, no hace nada
         }
 
+        // Agrega la nueva tarea al array
         setTasks((currentTasks) => [
             ...currentTasks,
             {
-                id: nextTaskId.current++,
+                id: nextTaskId.current++, // Asigna el ID y suma 1 al contador
                 name: taskName,
                 priority
             }
         ]);
-        setTask('');
-        setModalVisible(false);
+        setTask(''); // Limpia el input
+        setModalVisible(false); // Cierra el modal
     };
     const selectPriority = (selectedPriority) => {
-        setPriority(selectedPriority);
-        bottomSheetRef.current?.close();
+        setPriority(selectedPriority); // Actualiza el estado de la prioridad
+        bottomSheetRef.current?.close(); // Cierra el BottomSheet
     }
 
     return (
+        // GestureHandlerRootView debe envolver todo para que los gestos funcionen
         <GestureHandlerRootView style={styles.root}>
             <StatusBar barStyle="dark-content" />
             <View style={styles.container}>
@@ -58,10 +62,11 @@ export default function ModalScreen() {
                     <Text style={styles.buttonText}>Seleccionar prioridad</Text>
                 </Pressable>
 
+                {/* Lista donde se pintan las tareas guardadas */}
                 <FlatList style={styles.taskList}
                     contentContainerStyle={styles.taskListContent}
                     data={tasks}
-                    keyExtractor={(item) => item.id.toString()}
+                    keyExtractor={(item) => item.id.toString()} // Convierte el ID a string para la key
                     renderItem={({ item, index }) => (
                         <View style={styles.taskCard}>
                             <Text style={styles.cardTitle}>Tarea {index + 1}</Text>
@@ -72,6 +77,7 @@ export default function ModalScreen() {
                 />
             </View>
 
+            {/* Modal para crear la tarea */}
             <Modal visible={modalVisible} animationType="slide"
                 transparent onRequestClose={() => setModalVisible(false)}>
                 <View style={styles.modalBackground}>
@@ -82,7 +88,7 @@ export default function ModalScreen() {
                             style={styles.input}
                             placeholder="Nombre de la tarea"
                             value={task}
-                            onChangeText={setTask}
+                            onChangeText={setTask} // Actualiza el estado al escribir
                         />
                         <Pressable style={styles.primaryButton} onPress={saveTask}>
                             <Text style={styles.buttonText}>Guardar tarea</Text>
@@ -95,20 +101,24 @@ export default function ModalScreen() {
                 </View>
             </Modal>
 
+            {/* BottomSheet para elegir la prioridad */}
             <BottomSheet
                 ref={bottomSheetRef}
-                index={-1}
+                index={-1} // -1 significa que empieza cerrado
                 snapPoints={snapPoints}
-                enablePanDownToClose
+                enablePanDownToClose // Permite cerrarlo arrastrando hacia abajo
                 backgroundStyle={styles.sheetBackground}
                 handleIndicatorStyle={styles.handleIndicator}>
                 <BottomSheetView style={styles.sheetContent}>
                     <Text style={styles.sheetTitle}>Seleccionar prioridad</Text>
                     <Text style={styles.description}>Elige la prioridad de la tarea</Text>
+                    
+                    {/* Recorre el array para crear los botones de prioridad */}
                     {['Alta', 'Media', 'Baja'].map((item) => {
                         return (
                             <Pressable
                                 key={item}
+                                // Si la prioridad es igual al item, aplica el estilo de seleccionado
                                 style={[styles.priorityOption, priority === item && styles.selectedOption]}
                                 onPress={() => selectPriority(item)}
                             >
@@ -132,7 +142,7 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#F4F5FB',
         padding: 24,
-        paddingTop: 70
+        paddingTop: 70 // Margen superior para que no quede pegado al borde
     },
     title: {
         fontSize: 32,
@@ -170,7 +180,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFF',
         padding: 20,
         borderRadius: 16,
-        elevation: 3,
+        elevation: 3, // Sombra en Android
         marginBottom: 12
     },
     tasksList: { flex: 1 },
@@ -194,7 +204,7 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         padding: 24,
-        backgroundColor: 'rgba(0,0,0,0.45)'
+        backgroundColor: 'rgba(0,0,0,0.45)' // Fondo oscuro semitransparente
     },
     modalCard: {
         backgroundColor: '#FFF',
@@ -257,7 +267,7 @@ const styles = StyleSheet.create({
         marginBottom: 10
     },
     selectedOption: {
-        backgroundColor: '#EFEDFF',
+        backgroundColor: '#EFEDFF', // Fondo lila claro para la opción activa
         borderColor: '#5B4AE8'
     },
     selectedText: {
