@@ -1,4 +1,5 @@
 
+//App De App2
 /* 1. Zona imporyaciones */
 import { StyleSheet, View,  } from 'react-native';
 import MenuScreen from './screens/MenuScreen';
