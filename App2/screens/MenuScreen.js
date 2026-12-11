@@ -1,4 +1,6 @@
 /* 1. Zona imporyaciones */
+
+/* MenuTarjetasScreen.js */
 import { StyleSheet, View, Text, Button } from 'react-native';
 import { useState } from 'react';
 import TarjetasScreen from './TarjetasScreen';
