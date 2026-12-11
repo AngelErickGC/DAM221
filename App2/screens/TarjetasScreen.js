@@ -1,4 +1,6 @@
 /* 1. Zona imporyaciones */
+
+//TarjetasScreen
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View,  } from 'react-native';
 import { Perfil } from '../components/Perfil';
